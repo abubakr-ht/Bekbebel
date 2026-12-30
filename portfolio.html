@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Лоиҳаҳои мо (Портфолио) — BEKMEBEL Душанбе</title>
   <meta name="description" content="Лоиҳаҳои мои воқеии анҷомшудаи BEKMEBEL дар Душанбе ва Хуҷанд: ошхонаҳо, меҳмонхонаҳо, ҳуҷраҳои хоб ва офисҳо.">
-<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
-<body id="top">
+<body id="top"><div class="scroll-progress" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link">Гузариш ба мундариҷаи асосӣ</a>
     <header class="site-header">
     <div class="container header-inner">
@@ -28,7 +28,7 @@
           <li class="nav-item"><a href="faq.html" class="nav-link">Саволҳо</a></li>
           <li class="nav-item"><a href="contact.html" class="nav-link">Тамос</a></li>
         </ul>
-        <div class="language-switch" role="group" aria-label="Интихоби забон"><a href="ru/portfolio.html" lang="ru">RU</a><span aria-hidden="true">|</span><a href="portfolio.html" lang="tg" aria-current="page">TJ</a></div><a href="contact.html#order-form" class="btn btn-primary btn-sm header-cta">Фармоиш додан</a>
+        <div class="header-controls"><div class="language-switch" aria-label="Интихоби забон"><a href="ru/portfolio.html" lang="ru">RU</a><span aria-hidden="true">|</span><a href="portfolio.html" lang="tg" aria-current="page">TJ</a></div><div class="theme-switch" role="radiogroup" aria-label="Интихоби намуд"><input type="radio" id="theme-light" name="site-theme" class="theme-radio" value="light" checked><label for="theme-light" class="theme-option" title="Равшан" aria-label="Ҳолати равшан">☀</label><span class="switch-sep" aria-hidden="true">|</span><input type="radio" id="theme-dark" name="site-theme" class="theme-radio" value="dark"><label for="theme-dark" class="theme-option" title="Торик" aria-label="Ҳолати торик">☾</label></div></div><a href="contact.html#order-form" class="btn btn-primary btn-sm header-cta">Фармоиш додан</a>
       </nav>
     </div>
   </header>
@@ -36,7 +36,7 @@
   <main id="main-content">
     <!-- Бахши 1 -->
     <section class="page-banner">
-      <img src="images/hero-living-room.jpg" alt="Портфолиои лоиҳаҳои BEKMEBEL">
+      <img src="images/showroom-interior.jpg" alt="Портфолиои лоиҳаҳои BEKMEBEL">
       <div class="container page-banner-inner">
         <div class="breadcrumb"><a href="index.html">Асосӣ</a> <span>/</span> <span>Лоиҳаҳои мо</span></div>
         <h1>Лоиҳаҳои анҷомдодаи мо</h1>
@@ -44,22 +44,33 @@
       </div>
     </section>
 
-    <!-- Бахши 2: Филтри саҳифа -->
-    <section class="section section-alt" style="padding: 36px 0;">
+        <!-- Бахши 2: Филтри интерактивӣ (CSS-only) -->
+    <section class="section section-alt" style="padding: 32px 0;">
       <div class="container">
-        <div class="pill-nav" style="margin-bottom:0;">
-          <a href="#project-1" class="pill active">Квартираҳо</a>
-          <a href="#project-2" class="pill">Ошхонаҳо</a>
-          <a href="#project-3" class="pill">Ҳуҷраҳои хоб</a>
-          <a href="#project-4" class="pill">Гардеробҳо</a>
-          <a href="#project-5" class="pill">Офисҳо</a>
-          <a href="#project-6" class="pill">Меҳмонхонаҳо</a>
+        <div class="portfolio-filter-bar" role="radiogroup" aria-label="Филтри лоиҳаҳо">
+          <input type="radio" id="pf-all" name="pf" class="pf-radio" checked>
+          <label for="pf-all" class="pf-pill">Ҳамаи лоиҳаҳо</label>
+
+          <input type="radio" id="pf-living" name="pf" class="pf-radio">
+          <label for="pf-living" class="pf-pill">Меҳмонхонаҳо</label>
+
+          <input type="radio" id="pf-kitchen" name="pf" class="pf-radio">
+          <label for="pf-kitchen" class="pf-pill">Ошхонаҳо</label>
+
+          <input type="radio" id="pf-bedroom" name="pf" class="pf-radio">
+          <label for="pf-bedroom" class="pf-pill">Ҳуҷраҳои хоб</label>
+
+          <input type="radio" id="pf-wardrobe" name="pf" class="pf-radio">
+          <label for="pf-wardrobe" class="pf-pill">Гардеробҳо</label>
+
+          <input type="radio" id="pf-office" name="pf" class="pf-radio">
+          <label for="pf-office" class="pf-pill">Офисҳо</label>
         </div>
       </div>
     </section>
 
     <!-- Бахши 3: Лоиҳаи 1 -->
-    <section class="section" id="project-1">
+    <section class="section" id="project-1" data-category="living">
       <div class="container">
         <div class="grid-2 align-center">
           <div class="split-media"><img src="images/hero-living-room.jpg" alt="Меҳмонхонаи муосир"></div>
@@ -79,7 +90,7 @@
     </section>
 
     <!-- Бахши 4: Лоиҳаи 2 -->
-    <section class="section section-alt" id="project-2">
+    <section class="section section-alt" id="project-2" data-category="kitchen">
       <div class="container">
         <div class="grid-2 align-center">
           <div class="split-text">
@@ -98,7 +109,7 @@
     </section>
 
     <!-- Бахши 5: Лоиҳаи 3 -->
-    <section class="section" id="project-3">
+    <section class="section" id="project-3" data-category="bedroom">
       <div class="container">
         <div class="grid-2 align-center">
           <div class="split-media"><img src="images/bedroom-suite.jpg" alt="Ҳуҷраи хоб дар кӯчаи Бухоро"></div>
@@ -117,7 +128,7 @@
     </section>
 
     <!-- Бахши 6: Лоиҳаи 4 -->
-    <section class="section section-surface" id="project-4">
+    <section class="section section-surface" id="project-4" data-category="wardrobe">
       <div class="container">
         <div class="grid-2 align-center">
           <div class="split-text">
@@ -136,7 +147,7 @@
     </section>
 
     <!-- Бахши 7: Лоиҳаи 5 (Галереяи 3-сутунӣ) -->
-    <section class="section section-alt" id="project-5">
+    <section class="section section-alt" id="project-5" data-category="office">
       <div class="container">
         <div class="section-header center">
           <h2>Офис, ошхона ва ҳуҷраи кӯдакон</h2>
@@ -171,7 +182,7 @@
     </section>
 
     <!-- Бахши 8: Лоиҳаҳои иловагӣ -->
-    <section class="section" id="project-6">
+    <section class="section" id="project-6" data-category="living">
       <div class="container">
         <div class="grid-3">
           <article class="card">
@@ -231,7 +242,5 @@
     </div>
   </footer>
   <a href="#top" class="back-top" aria-label="Бозгашт ба боло">↑</a>
-</body>
+<div class="fab-actions" aria-label="Тамоси фаврӣ"><a href="https://wa.me/992985401985" target="_blank" rel="noopener noreferrer" class="fab-btn fab-whatsapp" data-tooltip="WhatsApp" aria-label="Навиштан дар WhatsApp">💬</a><a href="tel:+992904821530" class="fab-btn fab-phone" data-tooltip="+992 90 482 15 30" aria-label="Занг задан ба фурӯш">☎</a></div></body>
 </html>
-
-

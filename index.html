@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BEKMEBEL — Мебел барои хона ва офис</title>
   <meta name="description" content="BEKMEBEL — мебели ошхона, меҳмонхона, хонаи хоб ва офис.">
-<script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="images/favicon.png">
 </head>
-<body id="top">
+<body id="top"><div class="scroll-progress" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link">Гузариш ба мундариҷаи асосӣ</a>
 
     <!-- Сарлавҳа ва менюи асосӣ (CSS-only dropdown & mobile toggle) -->
@@ -63,7 +63,7 @@
           <li class="nav-item"><a href="faq.html" class="nav-link">Саволҳо</a></li>
           <li class="nav-item"><a href="contact.html" class="nav-link">Тамос</a></li>
         </ul>
-        <div class="language-switch" role="group" aria-label="Интихоби забон"><a href="ru/index.html" lang="ru">RU</a><span aria-hidden="true">|</span><a href="index.html" lang="tg" aria-current="page">TJ</a></div><a href="contact.html#order-form" class="btn btn-primary btn-sm header-cta">Фармоиш додан</a>
+        <div class="header-controls"><div class="language-switch" aria-label="Интихоби забон"><a href="ru/index.html" lang="ru">RU</a><span aria-hidden="true">|</span><a href="index.html" lang="tg" aria-current="page">TJ</a></div><div class="theme-switch" role="radiogroup" aria-label="Интихоби намуд"><input type="radio" id="theme-light" name="site-theme" class="theme-radio" value="light" checked><label for="theme-light" class="theme-option" title="Равшан" aria-label="Ҳолати равшан">☀</label><span class="switch-sep" aria-hidden="true">|</span><input type="radio" id="theme-dark" name="site-theme" class="theme-radio" value="dark"><label for="theme-dark" class="theme-option" title="Торик" aria-label="Ҳолати торик">☾</label></div></div><a href="contact.html#order-form" class="btn btn-primary btn-sm header-cta">Фармоиш додан</a>
       </nav>
     </div>
   </header>
@@ -99,25 +99,67 @@
       </div>
     </section>
 
-    <!-- Бахши 2: Нишондиҳандаҳои асосӣ -->
+        <!-- Бахши 2: Нишондиҳандаҳои асосӣ -->
     <section class="section section-alt" id="stats">
       <div class="container">
+        <div class="section-header center" style="margin-bottom: 34px;">
+          <h2>BEKMEBEL дар рақамҳо</h2>
+          <p>Нишондиҳандаҳои воқеии коргоҳ ва сифати хизматрасонӣ дар Тоҷикистон.</p>
+        </div>
         <div class="stats-grid">
           <div class="stat-card">
+            <span class="stat-icon" aria-hidden="true">📅</span>
             <span class="stat-value">12+ сол</span>
             <span class="stat-label">Таҷрибаи истеҳсолӣ дар Тоҷикистон</span>
+            <span class="stat-badge">Аз соли 2014</span>
+            <div class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--fill: 92%;"></span></div>
           </div>
           <div class="stat-card">
+            <span class="stat-icon" aria-hidden="true">🏠</span>
             <span class="stat-value">1 240+</span>
             <span class="stat-label">Хонаҳо ва офисҳои муҷаҳҳазшуда</span>
+            <span class="stat-badge">Душанбе • Хуҷанд</span>
+            <div class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--fill: 96%;"></span></div>
           </div>
           <div class="stat-card">
+            <span class="stat-icon" aria-hidden="true">👷</span>
             <span class="stat-value">42 нафар</span>
             <span class="stat-label">Устодон, дизайнерон ва насбгарон</span>
+            <span class="stat-badge">Дастаи доимӣ</span>
+            <div class="stat-bar" aria-hidden="true"><span class="stat-bar-fill" style="--fill: 84%;"></span></div>
           </div>
           <div class="stat-card">
-            <span class="stat-value">4.9 / 5</span>
+            <div class="stat-ring-wrap">
+              <div class="stat-ring" style="--pct: 98;" role="img" aria-label="4.9 аз 5 ситора">
+                <span class="stat-ring-val">4.9</span>
+              </div>
+            </div>
             <span class="stat-label">Баҳои миёна аз рӯи 380+ фикри мизоҷон</span>
+            <span class="stat-badge">★★★★★ / 5.0</span>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-strip-card">
+            <div class="stat-strip-text">
+              <strong>1 800 м²</strong>
+              <span>Масоҳати коргоҳи истеҳсолӣ</span>
+            </div>
+            <div class="stat-strip-ring" style="--pct: 90;" aria-hidden="true"><b>Сино</b></div>
+          </div>
+          <div class="stat-strip-card">
+            <div class="stat-strip-text">
+              <strong>240+</strong>
+              <span>Намунаи ранг, чӯб ва матоъ дар зал</span>
+            </div>
+            <div class="stat-strip-ring" style="--pct: 86;" aria-hidden="true"><b>Зал</b></div>
+          </div>
+          <div class="stat-strip-card">
+            <div class="stat-strip-text">
+              <strong>94%</strong>
+              <span>Мизоҷоне, ки моро тавсия медиҳанд</span>
+            </div>
+            <div class="stat-strip-ring" style="--pct: 94;" aria-hidden="true"><b>94%</b></div>
           </div>
         </div>
       </div>
@@ -130,7 +172,7 @@
           <h2>Мебел барои ҳар ҳуҷра</h2>
           <p>Мебел барои ошхона, меҳмонхона, хонаи хоб ва дигар утоқҳо.</p>
         </div>
-        <div class="grid-3">
+        <div class="grid-4">
           <article class="card">
             <div class="card-media">
               <img src="images/kitchen-modern.jpg" alt="Мебели ошхонаи муосир бо мармари сафед ва чӯби дуб">
@@ -297,7 +339,7 @@
           <h2>Моделҳои писандидаи мизоҷон</h2>
           <p>Нархҳои нишоншуда барои андозаҳои стандартӣ ҳастанд. Барои андозаи дигар нархи алоҳида медиҳем.</p>
         </div>
-        <div class="grid-3">
+        <div class="grid-4">
           <article class="card">
             <div class="card-media">
               <img src="images/tv-wall-unit.jpg" alt="Ҷевони телевизор бо рейкаҳои дуб">
@@ -315,7 +357,7 @@
 
           <article class="card">
             <div class="card-media">
-              <img src="images/sofa-detail.jpg" alt="Креслои бахмали сабзи зайтун бо дастакҳои чӯби дуб">
+              <img src="images/sofa-detail.jpg" alt="Креслои мулоими BEKMEBEL">
               <span class="card-badge">Дастисоз</span>
             </div>
             <div class="card-body">
@@ -330,7 +372,7 @@
 
           <article class="card">
             <div class="card-media">
-              <img src="images/hallway-entry.jpg" alt="Маҷмӯи мебел барои долон бо ҷевони рельефии дуб ва оина">
+              <img src="images/sofa-detail.jpg" alt="Маҷмӯи мебели нарм барои меҳмонхона">
               <span class="card-badge">Нав</span>
             </div>
             <div class="card-body">
@@ -637,7 +679,5 @@
   </footer>
 
   <a href="#top" class="back-top" aria-label="Бозгашт ба боло">↑</a>
-</body>
+<div class="fab-actions" aria-label="Тамоси фаврӣ"><a href="https://wa.me/992985401985" target="_blank" rel="noopener noreferrer" class="fab-btn fab-whatsapp" data-tooltip="WhatsApp" aria-label="Навиштан дар WhatsApp">💬</a><a href="tel:+992904821530" class="fab-btn fab-phone" data-tooltip="+992 90 482 15 30" aria-label="Занг задан ба фурӯш">☎</a></div></body>
 </html>
-
-
