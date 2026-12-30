@@ -1500,7 +1500,7 @@ textarea {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 550px) {
   .section {
     padding: 54px 0;
   }
@@ -1525,7 +1525,7 @@ textarea {
 }
 
 
-@media (max-width: 640px) {
+@media (max-width: 550px) {
   .topbar-group {
     width: 100%;
     justify-content: center;
@@ -1538,9 +1538,44 @@ textarea {
 }
 
 
-@media (max-width: 640px) {
+@media (max-width: 550px) {
   .brand-logo {
     width: 145px;
     height: 32px;
   }
+}
+
+
+/* Sticky room navigation for the product catalogue */
+#quick-nav {
+  position: sticky;
+  top: 74px;
+  z-index: 900;
+  background: rgba(250, 248, 244, 0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(42, 31, 24, 0.06);
+  padding: 8px 0 !important;
+}
+
+#quick-nav .pill-nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  margin-bottom: 0;
+  padding: 4px 2px 6px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+#quick-nav .pill {
+  flex: 0 0 auto;
+}
+
+#quick-nav .pill:focus-visible {
+  outline: 3px solid rgba(168, 113, 62, 0.48);
+  outline-offset: 2px;
+}
+
+#kitchens, #living, #bedrooms, #wardrobes, #dining, #office, #kids, #hallway {
+  scroll-margin-top: 154px;
 }
