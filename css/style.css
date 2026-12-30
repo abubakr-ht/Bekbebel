@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BEKMEBEL — Shared Stylesheet (Pure CSS3, Zero JavaScript)
+   BEKMEBEL — Shared stylesheet for both site languages
    Коргоҳ ва намоишгоҳи мебел дар Душанбе, Тоҷикистон
    ========================================================================== */
 
@@ -27,7 +27,7 @@
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
-  --container: 1220px;
+  --container: 1280px;
   --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, Cambria, "Times New Roman", serif;
   --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1600,8 +1600,204 @@ textarea {
 }
 
 
-.language-switch { display:flex; align-items:center; gap:6px; margin:0 4px; white-space:nowrap; font-size:.78rem; font-weight:700; }
-.language-switch a { padding:5px 7px; border-radius:999px; color:var(--text-muted); }
-.language-switch a[aria-current="page"] { background:var(--bg-alt); color:var(--bg-dark); }
-.language-switch span { color:var(--text-muted); }
+.language-switch { display:flex; align-items:center; gap:3px; margin:0 4px; padding:3px; white-space:nowrap; font-size:.78rem; font-weight:700; background:var(--bg-alt); border:1px solid var(--border); border-radius:999px; }
+.language-switch a { padding:5px 9px; border:1px solid transparent; border-radius:999px; color:var(--text-muted); }
+.language-switch a:hover,
+.language-switch a:focus-visible { border-color:var(--border); color:var(--text); }
+.language-switch a[aria-current="page"] { background:var(--surface); color:var(--accent-dark); box-shadow:var(--shadow-sm); }
+.language-switch span { display:none; }
 @media (max-width: 900px) { .language-switch { margin:8px 0; } }
+
+/* Appearance switch and dark palette */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.8rem/1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.theme-toggle:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible,
+.language-switch a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 52%, transparent);
+  outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+@media (max-width: 1600px) and (min-width: 901px) {
+  .nav-link {
+    padding: 8px 9px;
+    font-size: 0.86rem;
+  }
+
+  .language-switch {
+    gap: 3px;
+    margin: 0 2px;
+  }
+
+  .theme-toggle {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .header-cta {
+    margin-left: 4px;
+    white-space: nowrap;
+  }
+}
+
+.brand-name {
+  color: var(--text);
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="search"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  background: var(--surface);
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+tbody tr:hover {
+  background: var(--bg-alt);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17120f;
+  --bg-alt: #241b15;
+  --surface: #2b211a;
+  --text: #f2e9df;
+  --text-muted: #c3b4a4;
+  --accent: #c9905c;
+  --accent-dark: #e6ad77;
+  --accent-soft: #3d2c20;
+  --sage: #26342a;
+  --sage-text: #d3dfd3;
+  --border: #4b3a2d;
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.38);
+}
+
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] #quick-nav {
+  background: rgba(31, 23, 18, 0.96);
+}
+
+:root[data-theme="dark"] .form-notice {
+  background: #382a1f;
+  border-color: #60452e;
+  color: #f0d4b5;
+}
+
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #b7a796;
+}
+
+@media (max-width: 900px) {
+  .theme-toggle {
+    justify-content: flex-start;
+    min-height: 42px;
+    margin: 2px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Search and room filter on the catalog pages */
+.catalog-tools {
+  padding: 22px 0;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+
+.catalog-tools-panel {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) minmax(180px, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.catalog-control label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.catalog-control input,
+.catalog-control select {
+  min-height: 44px;
+}
+
+.catalog-reset {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.catalog-results,
+.catalog-empty {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.catalog-empty {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.catalog-tools [hidden],
+#main-content article.card[hidden],
+#main-content section[hidden],
+#quick-nav .pill[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .catalog-tools-panel {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .catalog-reset {
+    width: 100%;
+  }
+}
