@@ -169,8 +169,6 @@ strong {
   margin-left: auto;
   gap: 8px;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  margin-left: auto;
 }
 
 .topbar-group a {
@@ -255,24 +253,6 @@ strong {
 .site-footer .brand-logo {
   border-color: rgba(255, 255, 255, 0.2);
 }
-
-.brand-mark {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--bg-dark), var(--accent));
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  box-shadow: var(--shadow-sm);
-}
-
-
 
 .brand-sub {
   font-size: 0.72rem;
@@ -1789,7 +1769,6 @@ textarea {
   }
 }
 
-
 @media (max-width: 640px) {
   .topbar-group {
     width: 100%;
@@ -1802,7 +1781,6 @@ textarea {
   }
 }
 
-
 @media (max-width: 640px) {
   .brand-mark {
     width: 34px;
@@ -1814,7 +1792,6 @@ textarea {
     letter-spacing: 0.1em;
   }
 }
-
 
 /* Sticky room navigation for the product catalogue */
 #quick-nav {
@@ -1849,7 +1826,6 @@ textarea {
 #kitchens, #living, #bedrooms, #wardrobes, #dining, #office, #kids, #hallway {
   scroll-margin-top: 154px;
 }
-
 
 /* ==========================================================================
    Unified Language & Theme Switchers (Pure HTML + CSS, Zero JS required)
@@ -2082,8 +2058,6 @@ details.faq-item,
   }
 }
 
-
-
 /* ==========================================================================
    Extra Pure HTML + CSS Features
    1) Top Scroll Progress Bar
@@ -2310,7 +2284,6 @@ main:has(#pf-living:checked) section[data-category]:not([data-category~="living"
   }
 }
 
-
 /* ==========================================================================
    Layout & Real-Photo Presentation Polish (Pure CSS)
    ========================================================================== */
@@ -2412,5 +2385,133 @@ main:has(#pf-living:checked) section[data-category]:not([data-category~="living"
   }
   .split-media {
     aspect-ratio: 16 / 11;
+  }
+}
+
+/* Promo Strip Banner (Pure CSS, adapts to Light & Dark themes) */
+.promo-strip {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 16px 0;
+}
+
+.promo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.promo-text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.94rem;
+}
+
+.promo-text strong {
+  color: #fff;
+}
+
+.promo-text span:not(.promo-badge) {
+  color: #d6cbc0;
+}
+
+.promo-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(168, 113, 62, 0.28);
+  color: #f3c89b;
+  border: 1px solid rgba(243, 200, 155, 0.35);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 640px) {
+  .promo-inner {
+    justify-content: center;
+    text-align: center;
+  }
+  .promo-text {
+    justify-content: center;
+  }
+}
+
+
+/* 3-Tier Package Comparison Cards (Pure CSS) */
+.tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.tier-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 30px 26px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.tier-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+.tier-card.featured {
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.tier-pill {
+  position: absolute;
+  top: -12px;
+  right: 22px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.tier-card h3 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.tier-price {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 10px 0 18px;
+}
+
+.tier-card .check-list {
+  margin-bottom: 24px;
+}
+
+.tier-card .btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .tiers-grid {
+    grid-template-columns: 1fr;
   }
 }
