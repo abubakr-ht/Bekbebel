@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 54" role="img" aria-labelledby="title">
+  <title id="title">BEKMEBEL</title>
+  <rect x="3" y="3" width="48" height="48" rx="12" fill="#3B271F"/>
+  <text x="27" y="40" text-anchor="middle" fill="#F6F1E8" font-family="Georgia, serif" font-size="34" font-weight="700">B</text>
+  <path d="M13 45h28" fill="none" stroke="#B68A50" stroke-width="2"/>
+  <text x="58" y="39" fill="#3B271F" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="2.4">EK</text>
+  <text x="115" y="39" fill="#B68A50" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="2.4">MEBEL</text>
+</svg>
