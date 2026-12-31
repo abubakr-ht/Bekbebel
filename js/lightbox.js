@@ -66,6 +66,8 @@
   const cartItems = cartDialog.querySelector(".cart-drawer__items");
   const cartTotal = cartDialog.querySelector(".cart-drawer__total");
   const cartHeader = document.querySelector(".header-inner");
+  const mainNav = document.querySelector(".main-nav");
+  const headerCta = mainNav && mainNav.querySelector(".header-cta");
 
   const cartButton = document.createElement("button");
   cartButton.type = "button";
@@ -76,8 +78,29 @@
     '<span class="header-cart__label">' + text.cart + '</span>' +
     '<span class="header-cart__count">0</span>';
 
-  if (cartHeader) {
-    cartHeader.appendChild(cartButton);
+  function positionCartButton() {
+    if (!cartHeader) {
+      return;
+    }
+
+    if (window.matchMedia("(max-width: 550px)").matches) {
+      cartHeader.appendChild(cartButton);
+    } else if (mainNav && headerCta) {
+      mainNav.insertBefore(cartButton, headerCta);
+    } else if (mainNav) {
+      mainNav.appendChild(cartButton);
+    } else {
+      cartHeader.appendChild(cartButton);
+    }
+  }
+
+  positionCartButton();
+
+  const mobileHeaderQuery = window.matchMedia("(max-width: 550px)");
+  if (mobileHeaderQuery.addEventListener) {
+    mobileHeaderQuery.addEventListener("change", positionCartButton);
+  } else if (mobileHeaderQuery.addListener) {
+    mobileHeaderQuery.addListener(positionCartButton);
   }
 
   function saveCart() {
