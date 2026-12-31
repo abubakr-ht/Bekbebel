@@ -358,3 +358,67 @@
 
   renderCart();
 })();
+
+/* Scroll reveal for cards and section headings on every page */
+(function () {
+  "use strict";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    return;
+  }
+
+  const selectors = [
+    ".section-header",
+    ".card",
+    ".stat-card",
+    ".feature-box",
+    ".step-card",
+    ".review-card",
+    ".team-card",
+    ".blog-card",
+    ".furniture-card",
+    ".promo-inner"
+  ];
+
+  const elements = Array.from(document.querySelectorAll(selectors.join(",")));
+  if (!elements.length) {
+    return;
+  }
+
+  document.documentElement.classList.add("reveal-ready");
+
+  elements.forEach(function (element) {
+    element.classList.add("reveal");
+    const siblings = element.parentElement
+      ? Array.from(element.parentElement.children).filter(function (child) {
+          return child.matches(selectors.join(","));
+        })
+      : [];
+    const index = siblings.indexOf(element);
+    element.style.setProperty("--reveal-index", String(index >= 0 ? index % 8 : 0));
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach(function (element) {
+      element.classList.add("is-visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -40px"
+  });
+
+  elements.forEach(function (element) {
+    observer.observe(element);
+  });
+})();

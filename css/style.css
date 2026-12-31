@@ -2141,8 +2141,7 @@ textarea {
   }
 
   .header-cta {
-    margin: 14px 0 0;
-    width: 100%;
+    display: none;
   }
 
   .grid-3 {
@@ -2367,8 +2366,26 @@ details.faq-item,
   details.faq-item,
   #quick-nav,
   .language-switch a,
-  .theme-option {
+  .theme-option,
+  .reveal-ready .reveal,
+  .fab-actions,
+  .fab-whatsapp {
     transition: none !important;
+    animation: none !important;
+  }
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .card:hover,
+  .stat-card:hover,
+  .feature-box:hover,
+  .step-card:hover,
+  .review-card:hover,
+  .team-card:hover,
+  .blog-card:hover,
+  .furniture-card:hover {
+    transform: none;
   }
 }
 
@@ -2515,6 +2532,114 @@ details.faq-item,
   }
 }
 
+/* Scroll Reveal and Motion Polish */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--reveal-index, 0) * 70ms);
+}
+
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card,
+.stat-card,
+.feature-box,
+.step-card,
+.review-card,
+.team-card,
+.blog-card,
+.furniture-card {
+  transform: translateZ(0);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.card:hover,
+.stat-card:hover,
+.feature-box:hover,
+.step-card:hover,
+.review-card:hover,
+.team-card:hover,
+.blog-card:hover,
+.furniture-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-media,
+.team-photo,
+.portfolio-card-media {
+  overflow: hidden;
+}
+
+.card-media img,
+.team-photo img,
+.portfolio-card-media img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.card:hover .card-media img,
+.team-card:hover .team-photo img,
+.portfolio-card:hover .portfolio-card-media img {
+  transform: scale(1.055);
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -45%;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: rotate(18deg) translateX(-220%);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.btn:hover::after {
+  transform: rotate(18deg) translateX(620%);
+}
+
+.fab-actions {
+  animation: fabEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.fab-whatsapp {
+  animation: fabSoftPulse 2.8s ease-in-out 2s infinite;
+}
+
+@keyframes fabEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fabSoftPulse {
+  0%, 100% { box-shadow: 0 8px 22px rgba(37, 211, 102, 0.24); }
+  50% { box-shadow: 0 8px 28px rgba(37, 211, 102, 0.48), 0 0 0 8px rgba(37, 211, 102, 0.08); }
+}
+
 /* 2) Floating Quick-Action Buttons (Bottom-Left) */
 .fab-actions {
   position: fixed;
@@ -2605,22 +2730,10 @@ details.faq-item,
 
 @media (max-width: 640px) {
   .fab-actions {
-    left: 14px;
-    bottom: 14px;
-    gap: 8px;
-  }
-  .fab-btn {
-    width: 42px;
-    height: 42px;
-  }
-  .fab-btn::after {
     display: none;
   }
   .back-top {
-    right: 14px;
-    bottom: 14px;
-    width: 42px;
-    height: 42px;
+    display: none;
   }
 }
 
