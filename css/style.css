@@ -843,16 +843,22 @@ strong {
 .hero-bg-5 { animation-delay: 24s; }
 
 @keyframes heroCrossfade {
-  0%,
-  16% {
-    opacity: 0.56;
-  }
-  20%,
-  96% {
+  0% {
     opacity: 0;
+    transform: scale(1.12);
   }
-  100% {
+  5% {
     opacity: 0.56;
+    transform: scale(1.08);
+  }
+  17% {
+    opacity: 0.56;
+    transform: scale(1.02);
+  }
+  22%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
   }
 }
 
@@ -925,19 +931,27 @@ strong {
   color: #fff;
   padding: 76px 0;
   overflow: hidden;
-  animation: pageBannerCrossfade 30s infinite ease-in-out;
-  background-size: cover;
-  background-position: center;
 }
 
 .page-banner img {
   display: none;
 }
 
+.page-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  animation: pageBannerCrossfade 30s infinite ease-in-out;
+}
+
 .page-banner::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(100deg, rgba(25, 18, 13, 0.92), rgba(25, 18, 13, 0.65));
 }
 
@@ -973,28 +987,74 @@ strong {
 }
 
 @keyframes pageBannerCrossfade {
-  0%,
+  0% {
+    background-image: url("../images/hero-living-room.webp");
+    opacity: 0;
+  }
+  4%,
   16% {
     background-image: url("../images/hero-living-room.webp");
+    opacity: 0.45;
   }
-  20%,
+  18% {
+    background-image: url("../images/hero-living-room.webp");
+    opacity: 0;
+  }
+  20% {
+    background-image: url("../images/kitchen-modern.webp");
+    opacity: 0;
+  }
+  24%,
   36% {
     background-image: url("../images/kitchen-modern.webp");
+    opacity: 0.45;
   }
-  40%,
+  38% {
+    background-image: url("../images/kitchen-modern.webp");
+    opacity: 0;
+  }
+  40% {
+    background-image: url("../images/bedroom-suite.webp");
+    opacity: 0;
+  }
+  44%,
   56% {
     background-image: url("../images/bedroom-suite.webp");
+    opacity: 0.45;
   }
-  60%,
+  58% {
+    background-image: url("../images/bedroom-suite.webp");
+    opacity: 0;
+  }
+  60% {
+    background-image: url("../images/office-furniture.webp");
+    opacity: 0;
+  }
+  64%,
   76% {
     background-image: url("../images/office-furniture.webp");
+    opacity: 0.45;
   }
-  80%,
+  78% {
+    background-image: url("../images/office-furniture.webp");
+    opacity: 0;
+  }
+  80% {
+    background-image: url("../images/showroom-interior.webp");
+    opacity: 0;
+  }
+  84%,
   96% {
     background-image: url("../images/showroom-interior.webp");
+    opacity: 0.45;
+  }
+  98% {
+    background-image: url("../images/showroom-interior.webp");
+    opacity: 0;
   }
   100% {
     background-image: url("../images/hero-living-room.webp");
+    opacity: 0;
   }
 }
 
@@ -1488,8 +1548,12 @@ strong {
     animation: none;
   }
   .page-banner {
+    background-image: none;
+  }
+  .page-banner::before {
     animation: none;
     background-image: url("../images/hero-living-room.webp");
+    opacity: 0.45;
   }
   .hero-bg {
     animation: none;
@@ -2471,9 +2535,18 @@ details.faq-item,
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 1.18rem;
+  font-size: 0;
   box-shadow: var(--shadow-md);
   transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.fab-btn::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 .fab-btn:hover {
@@ -2486,8 +2559,16 @@ details.faq-item,
   background: #25d366;
 }
 
+.fab-whatsapp::before {
+  background-image: url("../images/whatsapp-icon.svg");
+}
+
 .fab-phone {
   background: var(--accent);
+}
+
+.fab-phone::before {
+  background-image: url("../images/phone-icon.svg");
 }
 
 .fab-btn::after {
@@ -2531,7 +2612,6 @@ details.faq-item,
   .fab-btn {
     width: 42px;
     height: 42px;
-    font-size: 1.05rem;
   }
   .fab-btn::after {
     display: none;

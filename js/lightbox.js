@@ -286,7 +286,6 @@
       detailsText.textContent = getProductDetailSentences(extractProduct(card, image)).slice(1).join(" ");
       detailsButton.setAttribute("aria-controls", detailsText.id);
       meta.parentNode.insertBefore(detailsText, meta);
-      detailsButton.textContent = "↓";
       detailsButton.setAttribute("aria-label", text.info);
       detailsButton.title = text.info;
       const summary = card.querySelector(".card-body p") || card.querySelector("p");
@@ -299,7 +298,6 @@
         const expanded = detailsButton.getAttribute("aria-expanded") === "true";
         detailsButton.setAttribute("aria-expanded", String(!expanded));
         detailsText.hidden = expanded;
-        detailsButton.textContent = expanded ? "↓" : "↑";
         detailsButton.setAttribute("aria-label", expanded ? text.info : text.less);
         detailsButton.title = expanded ? text.info : text.less;
       });
