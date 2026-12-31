@@ -2388,6 +2388,7 @@ details.faq-item,
   main h3,
   .page-banner h1,
   .hero-content h1,
+  .hero-content p,
   .fab-actions,
   .fab-whatsapp {
     transition: none !important;
@@ -2606,6 +2607,15 @@ main h3 {
 }
 
 .hero-content h1.is-changing {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.hero-content p {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.hero-content p.is-changing {
   opacity: 0;
   transform: translateY(10px);
 }

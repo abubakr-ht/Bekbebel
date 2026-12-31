@@ -427,30 +427,52 @@
   "use strict";
 
   const heading = document.querySelector("#hero .hero-content h1");
-  if (!heading) {
+  const subtitle = heading && heading.nextElementSibling;
+  if (!heading || !subtitle || subtitle.tagName !== "P") {
     return;
   }
 
   const isRussian = document.documentElement.lang === "ru";
-  const headlines = isRussian
+  const slides = isRussian
     ? [
-        "Мебель для дома и офиса",
-        "Мебель на заказ для вашего интерьера",
-        "Удобная мебель для каждого помещения"
+        {
+          heading: "Мебель для дома и офиса",
+          subtitle: "Кухни, гостиные, спальни и рабочие места."
+        },
+        {
+          heading: "Мебель на заказ для вашего интерьера",
+          subtitle: "Подберите размер, цвет и дизайн по своему вкусу."
+        },
+        {
+          heading: "Удобная мебель для каждого помещения",
+          subtitle: "Выберите мебель для дома и офиса в нашем каталоге."
+        }
       ]
     : [
-        "Мебели фармоишӣ барои хона ва офис",
-        "Мебеле, ки ба андозаи хонаи шумо сохта мешавад",
-        "Роҳатӣ ва зебоӣ барои ҳар як ҳуҷра"
+        {
+          heading: "Мебели фармоишӣ барои хона ва офис",
+          subtitle: "Дар каталог мебели хона ва офисро интихоб кунед."
+        },
+        {
+          heading: "Мебеле, ки ба андозаи хонаи шумо сохта мешавад",
+          subtitle: "Андоза, ранг ва тарҳро мувофиқи хоҳиши худ интихоб кунед."
+        },
+        {
+          heading: "Роҳатӣ ва зебоӣ барои ҳар як ҳуҷра",
+          subtitle: "Мебели дилхоҳатонро барои хона ё офис аз каталог интихоб кунед."
+        }
       ];
   let index = 0;
 
   window.setInterval(function () {
     heading.classList.add("is-changing");
+    subtitle.classList.add("is-changing");
     window.setTimeout(function () {
-      index = (index + 1) % headlines.length;
-      heading.textContent = headlines[index];
+      index = (index + 1) % slides.length;
+      heading.textContent = slides[index].heading;
+      subtitle.textContent = slides[index].subtitle;
       heading.classList.remove("is-changing");
+      subtitle.classList.remove("is-changing");
     }, 220);
   }, 5000);
 })();
