@@ -833,14 +833,14 @@ strong {
 .hero-bg-4,
 .hero-bg-5 {
   opacity: 0;
-  animation: heroCrossfade 30s infinite ease-in-out;
+  animation: heroCrossfade 25s infinite ease-in-out;
 }
 
 .hero-bg-1 { animation-delay: 0s; }
-.hero-bg-2 { animation-delay: 6s; }
-.hero-bg-3 { animation-delay: 12s; }
-.hero-bg-4 { animation-delay: 18s; }
-.hero-bg-5 { animation-delay: 24s; }
+.hero-bg-2 { animation-delay: 5s; }
+.hero-bg-3 { animation-delay: 10s; }
+.hero-bg-4 { animation-delay: 15s; }
+.hero-bg-5 { animation-delay: 20s; }
 
 @keyframes heroCrossfade {
   0% {
@@ -884,6 +884,7 @@ strong {
 }
 
 .hero-content h1 {
+  width: min(100%, 550px);
   font-size: clamp(2.2rem, 4.6vw, 3.7rem);
   color: #fff;
   margin-bottom: 20px;
@@ -2089,8 +2090,22 @@ textarea {
 }
 
 @media (max-width: 550px) {
+  .header-inner {
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+
   .nav-toggle-label {
     display: flex;
+    order: 2;
+  }
+
+  .header-cart {
+    order: 1;
   }
 
   .main-nav {

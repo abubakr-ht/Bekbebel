@@ -452,5 +452,5 @@
       heading.textContent = headlines[index];
       heading.classList.remove("is-changing");
     }, 220);
-  }, 6000);
+  }, 5000);
 })();
