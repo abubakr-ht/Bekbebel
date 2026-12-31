@@ -422,3 +422,35 @@
     observer.observe(element);
   });
 })();
+
+(function () {
+  "use strict";
+
+  const heading = document.querySelector("#hero .hero-content h1");
+  if (!heading) {
+    return;
+  }
+
+  const isRussian = document.documentElement.lang === "ru";
+  const headlines = isRussian
+    ? [
+        "Мебель для дома и офиса",
+        "Мебель на заказ для вашего интерьера",
+        "Удобная мебель для каждого помещения"
+      ]
+    : [
+        "Мебели фармоишӣ барои хона ва офис",
+        "Мебеле, ки ба андозаи хонаи шумо сохта мешавад",
+        "Роҳатӣ ва зебоӣ барои ҳар як ҳуҷра"
+      ];
+  let index = 0;
+
+  window.setInterval(function () {
+    heading.classList.add("is-changing");
+    window.setTimeout(function () {
+      index = (index + 1) % headlines.length;
+      heading.textContent = headlines[index];
+      heading.classList.remove("is-changing");
+    }, 220);
+  }, 6000);
+})();

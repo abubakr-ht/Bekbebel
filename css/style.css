@@ -2368,6 +2368,11 @@ details.faq-item,
   .language-switch a,
   .theme-option,
   .reveal-ready .reveal,
+  main h1,
+  main h2,
+  main h3,
+  .page-banner h1,
+  .hero-content h1,
   .fab-actions,
   .fab-whatsapp {
     transition: none !important;
@@ -2376,6 +2381,9 @@ details.faq-item,
   .reveal-ready .reveal {
     opacity: 1;
     transform: none;
+  }
+  .section-header h2::after {
+    width: 84px;
   }
   .card:hover,
   .stat-card:hover,
@@ -2545,6 +2553,96 @@ details.faq-item,
 .reveal-ready .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Powerful heading entrances */
+main h1,
+main h2,
+main h3 {
+  text-wrap: balance;
+}
+
+main h1 {
+  animation: headingEnter 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+main h2 {
+  animation: headingEnter 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+main h3 {
+  animation: headingEnter 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.page-banner h1,
+.hero-content h1 {
+  background: linear-gradient(105deg, #fff 20%, #f5d3ae 48%, #fff 72%);
+  background-size: 220% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    headingEnter 0.78s cubic-bezier(0.22, 1, 0.36, 1) both,
+    headingHero 5.5s linear infinite;
+}
+
+.hero-content h1 {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.hero-content h1.is-changing {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.section-header h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 14px;
+}
+
+.section-header h2::after,
+.section-header.center h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), #e3b27e);
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.section-header.center h2::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.section-header h2::after {
+  width: 84px;
+  animation: headingUnderline 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+@keyframes headingEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes headingHero {
+  from { background-position: 200% center; }
+  to { background-position: -20% center; }
+}
+
+@keyframes headingUnderline {
+  from { width: 0; }
+  to { width: 84px; }
 }
 
 .card,
