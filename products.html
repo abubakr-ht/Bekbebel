@@ -16,7 +16,7 @@
 <body id="top"><div class="scroll-progress" aria-hidden="true"></div>
   <a href="#main-content" class="skip-link">Гузариш ба мундариҷаи асосӣ</a>
 
-    <div class="topbar" role="region" aria-label="Маълумоти кӯтоҳ"><div class="container topbar-inner"><span>📍 Душанбе, хиёб. Рӯдакӣ 148 &nbsp;•&nbsp; Дш–Шб: 09:00–19:00</span><div class="topbar-group"><a href="tel:+992904821530">☎ +992 90 482 15 30</a><a href="https://wa.me/992985401985" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div></div>
+
 <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand">
@@ -90,6 +90,60 @@
           <a href="#office" class="pill">Офис</a>
           <a href="#kids" class="pill">Ҳуҷраи кӯдакон</a>
           <a href="#hallway" class="pill">Долон</a>
+          <a href="#price-estimator" class="pill">Ҳисобкунаки нарх</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sage" id="price-estimator">
+      <div class="container">
+        <div class="section-header center">
+          <h2>Ҳисобкунаки нархи мебел</h2>
+          <p>Намуди мебел, андоза ва маводро интихоб кунед.</p>
+        </div>
+        <div class="grid-2 align-center">
+          <div class="form-card">
+            <div class="form-notice">Ҳисобкунии худкор ҳоло фаъол нест. Барои нархи дақиқ дархост гузоред.</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="catalog-furniture">Категорияи мебел</label>
+                <select id="catalog-furniture" name="catalog_furniture">
+                  <option>Мебели ошхона</option>
+                  <option>Меҳмонхона</option>
+                  <option>Ҳуҷраи хоб</option>
+                  <option>Гардероб ва ҷевон</option>
+                  <option>Миз ва курсӣ</option>
+                  <option>Мебели офис</option>
+                  <option>Ҳуҷраи кӯдакон</option>
+                  <option>Мебели долон</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="catalog-material">Мавод</label>
+                <select id="catalog-material" name="catalog_material">
+                  <option>ЛДСП</option>
+                  <option>МДФ-и рангшуда</option>
+                  <option>Рӯйпӯши чӯбӣ</option>
+                  <option>Чӯби табиӣ</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="catalog-width">Бар (метр)</label>
+                <input type="number" id="catalog-width" name="catalog_width" min="0.5" max="20" step="0.1" value="3">
+              </div>
+              <div class="form-group">
+                <label for="catalog-length">Дарозӣ (метр)</label>
+                <input type="number" id="catalog-length" name="catalog_length" min="0.5" max="20" step="0.1" value="2">
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary calculator-button">Ҳисоб кардани нарх</button>
+          </div>
+          <aside class="feature-box">
+            <span class="eyebrow">Натиҷа</span>
+            <h3>Нархи дақиқ баъди ченкунӣ муайян мешавад</h3>
+            <p>Арзиш аз категория, андоза, мавод ва мураккабии тарҳ вобаста аст.</p>
+            <a href="contact.html#order-form" class="btn btn-outline">Дархости нархи воқеӣ</a>
+          </aside>
         </div>
       </div>
     </section>
